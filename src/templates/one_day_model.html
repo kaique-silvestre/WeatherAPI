@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+</head>
+<body>
+    <h1>{{dictionary["resolvedAddress"]}}</h1>
+    <h1>{{dictionary["days"][0]["datetime"]}}</h1>
+    <h1>{{dictionary["days"][0]["temp"]}}°</h1>
+
+    <p>max: {{dictionary["days"][0]["tempmax"]}}</p>
+    <p>min: {{dictionary["days"][0]["tempmin"]}}</p>
+    <p>humidity: {{dictionary["days"][0]["humidity"]}}</p>
+    <p>precip: {{dictionary["days"][0]["precip"]}}</p>
+    <p>windspeed: {{dictionary["days"][0]["windspeed"]}}</p>
+    <p>pressure: {{dictionary["days"][0]["pressure"]}}</p>
+    <p>cloudcover: {{dictionary["days"][0]["cloudcover"]}}</p>
+    <p>sunrise: {{dictionary["days"][0]["sunrise"]}}</p>
+    <p>sunset: {{dictionary["days"][0]["sunset"]}}</p>
+
+
+</body>
+</html>

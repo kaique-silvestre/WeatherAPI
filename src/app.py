@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 
 from src.api import API
 
@@ -12,38 +12,54 @@ APIFunc = API()
 def default():
     ...
 
-@app.route("/<string:location>/yesterday")
-def yesterday_route(location: str):
-    return APIFunc.get_yesterday(location)
 
+# GET LAST DAYS WITH CUSTOM USER INPUT
 @app.route("/<string:location>/last/<int:days>")
 def last_days_route(location: str, days: int):
-    ...
+    return APIFunc.get_shortcut(location, f"last{days}days")
+
+
+# GET YESTERDAY
+@app.route("/<string:location>/yesterday")
+def yesterday_route(location: str):
+    weatherdata = APIFunc.get_shortcut(location, "yesterday")
+    return render_template("one_day_model.html", dictionary=weatherdata)
+
+
+
+# GET TODAY  
 @app.route("/<string:location>/today")
 def today_route(location: str):
-    ...
+    weatherdata = APIFunc.get_shortcut(location, "today")
+    return render_template("one_day_model.html", dictionary=weatherdata)
+
+
+# GET TOMORROW
 @app.route("/<string:location>/tomorrow")
 def tomorrow_route(location: str):
-    ...
+    weatherdata = APIFunc.get_shortcut(location, "tomorrow")
+    return render_template("one_day_model.html", dictionary=weatherdata)
+
+
+# GET NEXT DAYS WITH CUSTOM USER INPUT
 @app.route("/<string:location>/next/<int:days>")
 def next_days_route(location: str, days: int):
-    ...
+    return APIFunc.get_shortcut(location, f"next{days}days")
 
+
+# GET FORCAST FOR THE NEXT 5 DAYS
 @app.route("/<string:location>/") # forcast
 def forcast(location: str):
-    ...
+    weatherdata =  APIFunc.get_shortcut(location, "next5days")
+    return render_template("more_than_one.html", dictionary=weatherdata["days"])
+
+
+# GET CUSTOM RANGE 
 @app.route("/<string:location>/<string:date01>/<string:date02>")
 def time_range(location: str, date01: str, date02: str):
-    ...
+    return APIFunc.get_date_range(location, date01, date02)
 
-
-
-# location/last/<int:days>
-# location/yesterday
-# location/today
-# location/tomorrow
-# location/next/<int:days>
-
-
-# location/ -> forcast 
-# location/<string:date01>/<string:date02>
+# GET A SINGLE DAY
+@app.route("/<string:location>/<string:data>")
+def single_day(location: str, data: str):
+    return APIFunc.get_shortcut(location, data)

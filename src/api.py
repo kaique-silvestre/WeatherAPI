@@ -21,7 +21,8 @@ class API:
         "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/"
 
 
-        self.BASIC_CONFIG: str = "&include=days&elements=datetime,tempmax,tempmin,temp,precip,snow&unitGroup=metric"
+        self.BASIC_CONFIG: str = \
+          "&unitGroup=metric&include=days &elements=datetime,temp,tempmax,tempmin,humidity,precip,windspeed,pressure,cloudcover,sunrise,sunset"
 
 
     def get_request(self, url: str) -> requests.Response:
@@ -31,12 +32,21 @@ class API:
     def get_request_with_args(self, url: str, *args) -> requests.Response:
         response = requests.get(url.format(*args))
         return response
-    
-    def get_yesterday(self, location: str) -> requests.Response:
-        param = f"{location}/yesterday"
+      
+      # It's possible to insert any APi shorcut as "last30day", "nextweek"
+      # We will using simple shortcuts because of the query limit 
+    def get_shortcut(self, location: str, mode: str = "today"):
+        param = f"{location}/{mode}"
         url_syntax = self.BASE_URL + param + self.API_KEY + self.BASIC_CONFIG
-        response = self.get_request(url_syntax)
+        response = requests.get(url_syntax)
         return response.json()
+    
+    def get_date_range(self, location: str, date01: str, date02: str):
+        param = f"{location}/{date01}/{date02}"
+        url_syntax = self.BASE_URL + param + self.API_KEY + self.BASIC_CONFIG
+        response = requests.get(url_syntax)
+        return response.json()
+
 
 
 
