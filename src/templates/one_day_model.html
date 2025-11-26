@@ -3,23 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
     <title>Weather</title>
 </head>
 <body>
-    <h1>{{dictionary["resolvedAddress"]}}</h1>
-    <h1>{{dictionary["days"][0]["datetime"]}}</h1>
-    <h1>{{dictionary["days"][0]["temp"]}}°</h1>
-
-    <p>max: {{dictionary["days"][0]["tempmax"]}}</p>
-    <p>min: {{dictionary["days"][0]["tempmin"]}}</p>
-    <p>humidity: {{dictionary["days"][0]["humidity"]}}</p>
-    <p>precip: {{dictionary["days"][0]["precip"]}}</p>
-    <p>windspeed: {{dictionary["days"][0]["windspeed"]}}</p>
-    <p>pressure: {{dictionary["days"][0]["pressure"]}}</p>
-    <p>cloudcover: {{dictionary["days"][0]["cloudcover"]}}</p>
-    <p>sunrise: {{dictionary["days"][0]["sunrise"]}}</p>
-    <p>sunset: {{dictionary["days"][0]["sunset"]}}</p>
-
-
+    <main>
+        <div id="main_data">
+            <h1>{{dictionary["resolvedAddress"]}}</h1>
+            <h1>{{dictionary["days"][0]["datetime"]}}</h1>
+            <h1>{{dictionary["days"][0]["temp"]}}°</h1>
+        </div>
+        <div id="all_data">
+            <div id="left">
+                <p>max: {{dictionary["days"][0]["tempmax"]}}</p>
+                <p>min: {{dictionary["days"][0]["tempmin"]}}</p>
+                <p>humidity: {{dictionary["days"][0]["humidity"]}}</p>
+                <p>precip: {{dictionary["days"][0]["precip"]}}</p>
+                <p>windspeed: {{dictionary["days"][0]["windspeed"]}}</p>
+            </div>
+            <div id="right">
+                <p>pressure: {{dictionary["days"][0]["pressure"]}}</p>
+ n               <p>cloudcover: {{dictionary["days"][0]["cloudcover"]}}</p>
+                <p>sunrise: {{dictionary["days"][0]["sunrise"]}}</p>
+                <p>sunset: {{dictionary["days"][0]["sunset"]}}</p>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
